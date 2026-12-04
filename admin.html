@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Owner – KT Cleaning</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:860px;margin:0 auto;padding:20px;color:#0f2a33}
+h1{font-size:24px}input,select{padding:8px;border:2px solid #d3e3e1;border-radius:8px;font:inherit}
+button{padding:9px 14px;border:0;border-radius:8px;background:#136d8f;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+button.alt{background:#fff;color:#136d8f;border:2px solid #136d8f}
+.req{border:1px solid #d3e3e1;border-radius:12px;padding:14px;margin:12px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin-top:8px}
+label{display:block;font-size:13px;font-weight:700}.badge{float:right;font-size:13px;font-weight:700;border:1px solid #d3e3e1;border-radius:99px;padding:2px 10px}
+</style></head><body>
+<h1>Estimates and bookings</h1>
+<div id="login"><input id="pw" type="password" placeholder="Admin password"> <button id="go">Sign in</button> <span id="err" style="color:#b3261e"></span></div>
+<label style="display:none;margin:12px 0" id="filter"><input type="checkbox" id="showc"> Show canceled (<span id="cn">0</span>)</label>
+<div id="list"></div>
+<script>
+const DEP=0.30,SLOTS=["9:00 AM","12:00 PM","3:00 PM"];
+let pw=sessionStorage.getItem("pw")||"";
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const money=n=>"$"+Number(n).toFixed(2).replace(/\.00$/,"");
+async function api(method,body){
+  const r=await fetch("/api/admin",{method,headers:{"Content-Type":"application/json","x-admin-password":pw},body:body?JSON.stringify(body):undefined});
+  const j=await r.json();if(!r.ok)throw new Error(j.error||"Error");return j;
+}
+async function refresh(){
+  try{
+    const {requests}=await api("GET");
+    document.getElementById("login").style.display="none";
+    const order={estimate:0,quoted:1,booked:2,canceled:3},showC=document.getElementById("showc").checked;
+    const canceled=requests.filter(r=>r.status==="canceled").length;
+    document.getElementById("cn").textContent=canceled;
+    document.getElementById("filter").style.display=canceled?"block":"none";
+    const shown=requests.filter(r=>showC||r.status!=="canceled").sort((a,b)=>(order[a.status]-order[b.status])||(b.created-a.created));
+    document.getElementById("list").innerHTML=shown.length?shown.map(card).join(""):"<p>No requests to show.</p>";
+    document.querySelectorAll("[data-q]").forEach(b=>{
+      const c=b.dataset.q,q=document.getElementById("q"+c),d=document.getElementById("d"+c);let dirty=false;
+      d.oninput=()=>dirty=true;q.oninput=()=>{if(!dirty)d.value=q.value?Math.round(q.value*DEP):""};
+      b.onclick=async()=>{try{await api("POST",{action:"quote",code:c,quote:q.value,deposit:d.value,cleanDate:document.getElementById("c"+c).value,cleanTime:document.getElementById("t"+c).value});refresh()}catch(e){alert(e.message)}};
+    });
+    document.querySelectorAll("[data-a]").forEach(b=>b.onclick=async()=>{if(b.dataset.a==="cancel"&&!confirm("Cancel this booking and free the time slot?"))return;if(b.dataset.a==="delete"&&!confirm("Delete this booking permanently? This can't be undone."))return;try{await api("POST",{action:b.dataset.a,code:b.dataset.c});refresh()}catch(e){alert(e.message)}});
+  }catch(e){document.getElementById("err").textContent=e.message;sessionStorage.removeItem("pw")}
+}
+function card(r){
+  let a="";
+  if(r.status==="estimate")a='<div class="row"><div><label for="q'+r.code+'">Price ($)</label><input id="q'+r.code+'" type="number" min="1"></div><div><label for="d'+r.code+'">Deposit ($)</label><input id="d'+r.code+'" type="number" min="1"></div><div><label for="c'+r.code+'">Cleaning date</label><input id="c'+r.code+'" type="date"></div><div><label for="t'+r.code+'">Time</label><select id="t'+r.code+'">'+SLOTS.map(s=>"<option>"+s+"</option>").join("")+'</select></div><button data-q="'+r.code+'">Send price</button></div>';
+  else if(r.status==="quoted")a='<p>Price '+money(r.quote)+', deposit '+money(r.deposit)+', cleaning '+esc(r.cleanWhen)+'. Waiting for deposit.</p><button class="alt" data-a="booked" data-c="'+r.code+'">Mark paid manually</button>';
+  else if(r.status==="booked")a='<p>Price '+money(r.quote)+', deposit '+money(r.deposit)+' paid, cleaning '+esc(r.cleanWhen)+'.</p>';
+  if(r.status!=="canceled")a+=' <button class="alt" data-a="cancel" data-c="'+r.code+'">Cancel</button>';
+  else a+='<div class="row"><button class="alt" data-a="delete" data-c="'+r.code+'">Delete permanently</button></div>';
+  return '<div class="req"><span class="badge">'+r.status+'</span><b>'+esc(r.code)+'</b> · '+esc(r.name)+' · <a href="tel:'+esc(r.phone)+'">'+esc(r.phone)+'</a> · '+esc(r.email)+'<br><small>Estimate visit: '+esc(r.when)+' · '+esc(r.addr)+'<br>'+esc(r.kind)+' · '+esc(r.type)+' · '+esc(r.beds)+' bed, '+esc(r.baths)+' bath'+(r.notes?'<br>Notes: '+esc(r.notes):'')+'</small>'+a+'</div>';
+}
+document.getElementById("go").onclick=()=>{pw=document.getElementById("pw").value;sessionStorage.setItem("pw",pw);refresh()};
+document.getElementById("showc").onchange=refresh;
+if(pw)refresh();
+</script></body></html>

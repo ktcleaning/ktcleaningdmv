@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#0b0a08">
+<link rel="icon" href="/favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KT Cleaning – Book online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0a08;--surf:#15120d;--ink:#f7f0e1;--mute:#b5aa94;--line:#3b3220;--acc:#e3b23c;--acc-ink:#140f02;--hi:#f5d36b;--ok:#6fd8a0;--err:#ff8a80;color-scheme:dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Montserrat",system-ui,sans-serif}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;line-height:1.1;margin:0}
+a{color:var(--acc)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font:800 20px "Playfair Display",Georgia,serif}
+.logo i{display:inline-block;width:14px;height:14px;background:var(--hi);border-radius:50%;margin-right:8px;vertical-align:-1px}
+header a{font-weight:700;text-decoration:none;font-size:15px}
+header nav{display:flex;align-items:center;gap:18px}
+.brand img{height:84px;width:auto;display:block}
+.call{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border:2px solid var(--acc);border-radius:999px;color:var(--acc)}
+.call:hover,.call:active{background:var(--acc);color:var(--acc-ink)}
+.fab{display:none}
+@media(max-width:700px){
+ .brand img{height:64px}.nav-my{display:none}.call{padding:10px 14px;font-size:14px}
+ .fab{display:flex;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;background:var(--acc);color:var(--acc-ink);align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.6);z-index:20}
+ body{padding-bottom:84px}
+}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:start;padding:24px 0 56px}
+.hero>*{min-width:0}
+@media(max-width:860px){.hero{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(34px,4.6vw,52px);font-weight:800;letter-spacing:-.02em}
+.hero p.lead{font-size:18px;color:var(--mute);max-width:44ch;margin:18px 0 22px}
+.facts{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.facts li{padding-left:28px;position:relative}
+.facts li:before{content:"";position:absolute;left:0;top:6px;width:14px;height:8px;border-left:3px solid var(--ok);border-bottom:3px solid var(--ok);transform:rotate(-45deg)}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 12px 40px -22px rgba(227,178,60,.45)}
+.steps{display:flex;gap:6px;margin-bottom:18px}
+.steps span{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.steps span.on{background:var(--acc)}
+.card h2{font-size:24px;margin-bottom:4px}
+.sub{color:var(--mute);margin:0 0 16px;font-size:15px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;justify-content:space-between;gap:12px;align-items:center;text-align:left;width:100%;padding:14px 16px;border:2px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.opt b{display:block}.opt small{color:var(--mute)}
+.opt .pr{font:800 20px "Playfair Display",Georgia,serif;white-space:nowrap}
+.opt[aria-pressed="true"]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px;max-width:100%}
+.day{flex:0 0 auto;min-width:64px;padding:8px 6px;border:2px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);font:inherit;text-align:center;cursor:pointer}
+.day small{display:block;color:var(--mute)}.day b{font-size:18px}
+.day[aria-pressed="true"]{border-color:var(--acc);background:var(--acc);color:var(--acc-ink)}
+.day[aria-pressed="true"] small{color:inherit}
+.day:disabled{opacity:.45;cursor:not-allowed}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.slot{padding:10px;border:2px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.slot[aria-pressed="true"]{border-color:var(--acc);background:var(--acc);color:var(--acc-ink)}
+.slot:disabled{opacity:.45;text-decoration:line-through;cursor:not-allowed}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 4px}
+input,select,textarea{width:100%;padding:11px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+input:focus-visible{border-color:var(--acc)}
+.btns{display:flex;gap:10px;margin-top:20px}
+.btn{flex:1;padding:13px 16px;border-radius:12px;border:2px solid var(--acc);background:var(--acc);color:var(--acc-ink);font:700 16px "Montserrat",system-ui,sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line);flex:0 0 auto}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.err{color:var(--err);font-size:14px;min-height:20px;margin-top:8px}
+.sum{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:6px;font-size:15px}
+.sum div{display:flex;justify-content:space-between;padding:2px 0}
+.sum .tot{border-top:1px solid var(--line);margin-top:6px;padding-top:8px;font-weight:700}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.done{text-align:center}
+.done .code{display:inline-block;margin:10px 0;padding:8px 16px;border:2px dashed var(--acc);border-radius:10px;font:800 22px "Playfair Display",Georgia,serif;letter-spacing:.06em}
+section.band{padding:48px 0;border-top:1px solid var(--line)}
+section.band h2{font-size:30px;margin-bottom:20px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.grid3 h3{font-size:19px;margin-bottom:6px}.grid3 p{margin:0;color:var(--mute)}
+.mine li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.mine{list-style:none;padding:0;margin:0}
+
+textarea{resize:vertical;min-height:70px}
+.chk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.chk label{display:flex;align-items:center;gap:8px;font-weight:400;margin:0;padding:10px 12px;border:2px solid var(--line);border-radius:10px;cursor:pointer}
+.chk input{width:auto}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:700;border:1px solid var(--line)}
+.badge.q{background:var(--hi);color:#2a2100;border-color:var(--hi)}.badge.b{background:var(--ok);color:#fff;border-color:var(--ok)}
+.req{padding:14px 0;border-bottom:1px solid var(--line);display:grid;gap:6px}
+.req .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.req .inline{display:flex;gap:8px;align-items:end;flex-wrap:wrap}
+.req .inline div{flex:1;min-width:110px}
+.req .inline .btn{flex:0 0 auto;padding:11px 16px}
+#ownerSec{display:none}
+#ownerSec.show{display:block}
+footer{padding:28px 0 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="brand" href="/" aria-label="KT Cleaning home"><img src="/logo.png" alt="KT Cleaning logo" width="300" height="282"></a><nav><a class="nav-my" href="#mybookings">My requests</a><a class="call" href="tel:+15714472915"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg><span>(571) 447-2915</span></a></nav></header>
+<main class="hero" id="book">
+<div>
+<h1>Book a free in-person estimate.</h1>
+<p class="lead">Pick a time and we come to you, look at the space, and give you a price on the spot. Happy with it? Lock your cleaning date with a deposit.</p>
+<ul class="facts">
+<li>The estimate visit is free, nothing to pay to book it</li>
+<li>You pay a deposit only after we agree on the price</li><li>Deposit is credited to your final bill</li>
+<li>Free cancellation up to 48 hours before</li>
+<li>Pay the balance after the job is done</li>
+</ul>
+</div>
+<div class="card" id="app" aria-live="polite"></div>
+</main>
+<section class="band" id="mybookings"><h2>My requests</h2><div id="mine"></div><p class="note">Requests made on this device show up here.</p></section>
+
+<footer>KT Cleaning · Serving the DC, Maryland and Virginia area · Mon–Sat, 9am–5pm · Closed on major holidays · <a href="tel:+15714472915">(571) 447-2915</a></footer>
+<a class="fab" href="tel:+15714472915" aria-label="Call KT Cleaning"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></a>
+</div>
+<script>
+const BIZ={days:21,slots:["9:00 AM","12:00 PM","3:00 PM"]};
+const TYPES=["Apartment or condo","House","Townhouse"],KINDS=["Standard clean","Deep clean","Move-in or move-out"];
+const BEDS=["Studio","1","2","3","4","5+"],BATHS=["1","1.5","2","2.5","3","4+"];
+const st={step:0,type:"",beds:"2",baths:"1",kind:"Standard clean",notes:"",date:null,time:null,name:"",email:"",phone:"",addr:"",err:"",done:null,busy:false,taken:[]};
+const app=document.getElementById("app"),$=s=>document.querySelector(s);
+const money=n=>"$"+Number(n).toFixed(2).replace(/\.00$/,"");
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function mine(){try{return JSON.parse(localStorage.getItem("fsc_mine")||"[]")}catch(e){return[]}}
+function addMine(x){try{const m=mine();m.push(x);localStorage.setItem("fsc_mine",JSON.stringify(m))}catch(e){}}
+function closedKeys(y){
+  const nth=(m,dow,n)=>{const d=new Date(y,m,1);let c=0;for(;;){if(d.getDay()===dow&&++c===n)return d.getDate();d.setDate(d.getDate()+1)}};
+  return {[y+"-11-"+nth(10,4,4)]:"Thanksgiving",[y+"-12-25"]:"Christmas Day",[y+"-1-1"]:"New Year’s Day"};
+}
+const closedName=d=>closedKeys(d.getFullYear())[d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()];
+const key=d=>d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+function dayList(){const o=[],d=new Date();d.setHours(0,0,0,0);for(let i=1;o.length<BIZ.days;i++){const x=new Date(d);x.setDate(d.getDate()+i);if(x.getDay()!==0)o.push(x)}return o}
+const fmtDay=d=>d.toLocaleDateString("en-US",{weekday:"long",month:"long",day:"numeric"});
+const taken=(d,t)=>st.taken.includes(key(d)+"|"+t);
+async function loadSlots(){try{const r=await fetch("/api/slots");st.taken=(await r.json()).taken||[]}catch(e){}}
+const bar=()=>'<div class="steps">'+[0,1,2].map(i=>'<span class="'+(i<=st.step||st.step>2?'on':'')+'"></span>').join("")+'</div>';
+const opts=(arr,cur,attr)=>arr.map(v=>'<button class="opt" data-'+attr+'="'+esc(v)+'" aria-pressed="'+(cur===v)+'"><b>'+esc(v)+'</b></button>').join("");
+const sel=(id,arr,cur)=>'<select id="'+id+'">'+arr.map(v=>'<option'+(v===cur?' selected':'')+'>'+esc(v)+'</option>').join("")+'</select>';
+
+function render(){
+ let h="";
+ if(st.step===0){
+  h=bar()+'<h2>Tell us about your home</h2><p class="sub">So we arrive prepared for your estimate.</p><label>Home type</label><div class="opts">'+opts(TYPES,st.type,"type")+'</div>'+
+  '<div class="row"><div><label for="beds">Bedrooms</label>'+sel("beds",BEDS,st.beds)+'</div><div><label for="baths">Bathrooms</label>'+sel("baths",BATHS,st.baths)+'</div></div>'+
+  '<label for="kind">Type of clean</label>'+sel("kind",KINDS,st.kind)+
+  '<label for="notes">Anything else we should know?</label><textarea id="notes" placeholder="Square footage, stairs, parking, areas to skip">'+esc(st.notes)+'</textarea>'+
+  '<div class="err">'+st.err+'</div><div class="btns"><button class="btn" id="next">Pick a time</button></div>';
+ }else if(st.step===1){
+  const days=dayList();
+  h=bar()+'<h2>Pick a time for your estimate</h2><p class="sub">Monday to Saturday. The visit takes about 30 minutes.</p><div class="days">'+days.map(d=>'<button class="day" data-day="'+key(d)+'" '+(closedName(d)?'disabled':'')+' aria-pressed="'+(st.date===key(d))+'"><small>'+d.toLocaleDateString("en-US",{weekday:"short"})+'</small><b>'+d.getDate()+'</b><small>'+(closedName(d)?'Closed':d.toLocaleDateString("en-US",{month:"short"}))+'</small></button>').join("")+'</div>';
+  if(st.date){const d=days.find(x=>key(x)===st.date);h+='<div class="slots">'+BIZ.slots.map(t=>'<button class="slot" data-time="'+t+'" '+(taken(d,t)?'disabled':'')+' aria-pressed="'+(st.time===t)+'">'+t+'</button>').join("")+'</div>'}
+  h+='<div class="err">'+st.err+'</div><div class="btns"><button class="btn ghost" id="back">Back</button><button class="btn" id="next">Your details</button></div>';
+ }else if(st.step===2){
+  h=bar()+'<h2>Where and who?</h2><p class="sub">We use this only to confirm your visit.</p>'+
+  '<label for="name">Full name</label><input id="name" autocomplete="name" value="'+esc(st.name)+'">'+
+  '<div class="row"><div><label for="email">Email</label><input id="email" type="email" autocomplete="email" value="'+esc(st.email)+'"></div><div><label for="phone">Phone</label><input id="phone" type="tel" autocomplete="tel" value="'+esc(st.phone)+'"></div></div>'+
+  '<label for="addr">Service address</label><input id="addr" autocomplete="street-address" value="'+esc(st.addr)+'">'+'<input id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">'+
+  '<div class="err">'+st.err+'</div><div class="btns"><button class="btn ghost" id="back">Back</button><button class="btn" id="next" '+(st.busy?'disabled':'')+'>'+(st.busy?'Booking…':'Book my estimate')+'</button></div>';
+ }else if(st.done&&st.done.paid){
+  h='<div class="done"><h2>Deposit received.</h2><p class="sub">Thank you. We are confirming your booking now. Your status updates under My requests below.</p><div class="code">'+esc(st.done.code)+'</div><div class="btns"><button class="btn" id="again">Book another estimate</button></div></div>';
+ }else{
+  h='<div class="done"><h2>Estimate booked.</h2><p class="sub">We will email '+esc(st.done.email)+' to confirm. We give you a price in person, and you pay nothing until you agree to it.</p><div class="code">'+esc(st.done.code)+'</div><p>Visit: '+esc(st.done.when)+'<br>'+esc(st.done.addr)+'</p><p class="note">Need to change something? Call <a href="tel:+15714472915">(571) 447-2915</a>.</p><div class="btns"><button class="btn" id="again">Book another estimate</button></div></div>';
+ }
+ app.innerHTML=h;bind();
+}
+function grab(){
+ if(st.step===0&&$("#beds")){st.beds=$("#beds").value;st.baths=$("#baths").value;st.kind=$("#kind").value;st.notes=$("#notes").value.trim()}
+ ["name","email","phone","addr"].forEach(k=>{const e=document.getElementById(k);if(e)st[k]=e.value.trim()});
+}
+function bind(){
+ app.querySelectorAll("[data-type]").forEach(b=>b.onclick=()=>{grab();st.type=b.dataset.type;st.err="";render()});
+ app.querySelectorAll("[data-day]").forEach(b=>b.onclick=()=>{st.date=b.dataset.day;st.time=null;st.err="";render()});
+ app.querySelectorAll("[data-time]").forEach(b=>b.onclick=()=>{st.time=b.dataset.time;st.err="";render()});
+ if($("#back"))$("#back").onclick=()=>{grab();st.step--;st.err="";render()};
+ if($("#again"))$("#again").onclick=()=>{Object.assign(st,{step:0,type:"",beds:"2",baths:"1",kind:"Standard clean",notes:"",date:null,time:null,name:"",email:"",phone:"",addr:"",err:"",done:null});loadSlots();render()};
+ if($("#next"))$("#next").onclick=()=>{
+  grab();st.err="";
+  if(st.step===0&&!st.type)st.err="Choose a home type to continue.";
+  else if(st.step===1&&(!st.date||!st.time))st.err="Choose a date and an open time.";
+  else if(st.step===2){
+   if(st.name.length<2)st.err="Enter your full name.";
+   else if(!/^\S+@\S+\.\S+$/.test(st.email))st.err="Enter a valid email, like name@example.com.";
+   else if(st.phone.replace(/\D/g,"").length<10)st.err="Enter a 10-digit phone number.";
+   else if(st.addr.length<6)st.err="Enter the full street address.";
+  }
+  if(st.err){render();return}
+  if(st.step===2){submit();return}
+  st.step++;render();
+ };
+}
+async function submit(){
+ const d=dayList().find(x=>key(x)===st.date),when=fmtDay(d)+" at "+st.time;
+ const hp=($("#website")||{}).value||"";
+ st.busy=true;render();
+ try{
+  const r=await fetch("/api/requests",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({website:hp,type:st.type,beds:st.beds,baths:st.baths,kind:st.kind,notes:st.notes,date:st.date,time:st.time,when,name:st.name,email:st.email,phone:st.phone,addr:st.addr})});
+  const j=await r.json();
+  if(!r.ok){st.busy=false;st.err=j.error||"Something went wrong. Try again.";if(r.status===409){await loadSlots();st.time=null;st.step=1}render();return}
+  addMine({code:j.code,email:st.email.toLowerCase()});
+  st.done={code:j.code,email:st.email,when:j.when,addr:st.addr};st.busy=false;st.step=3;render();lists();loadSlots();
+ }catch(e){st.busy=false;st.err="No connection. Check your internet and try again.";render()}
+}
+async function lists(){
+ const m=mine(),box=$("#mine");
+ if(!m.length){box.innerHTML="<p>No requests yet. Your next one will show up here.</p>";return}
+ const rs=(await Promise.all(m.map(x=>fetch("/api/lookup?code="+encodeURIComponent(x.code)+(x.email?"&email="+encodeURIComponent(x.email):"")+(x.token?"&token="+encodeURIComponent(x.token):"")).then(r=>r.ok?r.json():null).catch(()=>null)))).filter(Boolean).reverse();
+ box.innerHTML=rs.length?rs.map(r=>{
+  const b=r.status==="booked"?'<span class="badge b">Booked</span>':r.status==="quoted"?'<span class="badge q">Ready to book</span>':r.status==="canceled"?'<span class="badge">Canceled</span>':'<span class="badge">Estimate scheduled</span>';
+  const act=r.status==="quoted"?'<div>Agreed price: <b>'+money(r.quote)+'</b> for '+esc(r.cleanWhen)+'. Deposit to lock it in: <b>'+money(r.deposit)+'</b>. <button class="btn" style="margin-top:8px;display:block" data-pay="'+esc(r.code)+'">Pay deposit to book</button></div>':r.status==="booked"?'<div>Deposit of '+money(r.deposit)+' paid. Balance of '+money(r.quote-r.deposit)+' due after the clean.</div>':r.status==="estimate"?'<div>We visit at this time to look at the space and agree on a price. You can pay your deposit here after that.</div>':'';
+  return '<div class="req"><div class="top"><span><b>'+esc(r.code)+'</b> · '+esc(r.cleanWhen||r.when)+'</span>'+b+'</div><small>'+esc(r.kind)+' · '+esc(r.type)+' · '+esc(r.beds)+' bed, '+esc(r.baths)+' bath</small>'+act+'</div>'}).join(""):"<p>No requests yet.</p>";
+ box.querySelectorAll("[data-pay]").forEach(b=>b.onclick=()=>pay(b));
+}
+async function pay(btn){
+ const code=btn.dataset.pay,m=mine().find(x=>x.code===code);
+ btn.disabled=true;btn.textContent="Opening secure checkout…";
+ try{
+  const r=await fetch("/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({code,email:m&&m.email,token:m&&m.token})});
+  const j=await r.json();if(!r.ok)throw new Error(j.error);location.href=j.url;
+ }catch(e){alert(e.message||"Could not open checkout. Try again.");btn.disabled=false;btn.textContent="Pay deposit to book"}
+}
+const paid=new URLSearchParams(location.search).get("paid");
+if(paid){st.step=3;st.done={paid:true,code:paid};history.replaceState(null,"",location.pathname)}
+const link=new URLSearchParams(location.search).get("b");
+if(link){const [lc,lt]=link.split(".");if(lc&&lt&&!mine().some(x=>x.code===lc))addMine({code:lc,token:lt});history.replaceState(null,"",location.pathname+"#mybookings")}
+loadSlots().then(render);render();lists();
+</script>
+</body>
+</html>
