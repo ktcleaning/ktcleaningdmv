@@ -6,13 +6,18 @@ const redis = new Redis({
 });
 
 async function mail(to, subject, text) {
-  if (!process.env.RESEND_API_KEY || !to) return;
+  if (!process.env.RESEND_API_KEY) { console.error("mail skipped: RESEND_API_KEY is not set"); return; }
+  if (!to) { console.error("mail skipped: no recipient for", subject); return; }
+  const replyTo = process.env.REPLY_TO || process.env.OWNER_EMAIL;
+  const payload = { from: process.env.FROM_EMAIL || "onboarding@resend.dev", to, subject, text };
+  if (replyTo && replyTo.toLowerCase() !== String(to).toLowerCase()) payload.reply_to = replyTo;
   try {
-    await fetch("https://api.resend.com/emails", {
+    const r = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: "Bearer " + process.env.RESEND_API_KEY, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: process.env.FROM_EMAIL || "onboarding@resend.dev", to, subject, text }),
+      body: JSON.stringify(payload),
     });
+    if (!r.ok) console.error("mail rejected by Resend:", r.status, await r.text(), "| from:", process.env.FROM_EMAIL || "(FROM_EMAIL not set)");
   } catch (e) { console.error("mail failed", e); }
 }
 
