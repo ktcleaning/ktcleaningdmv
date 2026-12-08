@@ -35,7 +35,7 @@ module.exports = async (req, res) => {
       r.cleanWhen = new Date(b.cleanDate + "T12:00:00Z").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", timeZone: "UTC" }) + " at " + b.cleanTime;
       await redis.set("req:" + r.code, r);
       await mail(r.email, "Your cleaning price is ready (" + r.code + ")",
-        `Hi ${r.name},\n\nYour price is $${quote} for ${r.cleanWhen}.\nTo lock in your date, pay the $${deposit} deposit here:\n${siteUrl(req)}/?b=${r.code}.${r.token || ""}#mybookings\n\nThe deposit comes off your final bill. Cancel or reschedule at least 24 hours ahead. The deposit is non-refundable, but it carries over as credit if you reschedule.\n\nQuestions? Call (571) 447-2915.\n\n— KT Cleaning`);
+        `Hi ${r.name},\n\nYour price is $${quote} for ${r.cleanWhen}.\nTo lock in your date, pay the $${deposit} deposit by Zelle, card or Apple Pay. Open this link for the options:\n${siteUrl(req)}/?b=${r.code}.${r.token || ""}#mybookings\n\nPrefer cash? Call (571) 447-2915.\n\nThe deposit comes off your final bill. Cancel or reschedule at least 24 hours ahead. The deposit is non-refundable, but it carries over as credit if you reschedule.\n\nQuestions? Call (571) 447-2915.\n\n— KT Cleaning`);
     } else if (b.action === "booked") {
       if (r.status !== "quoted") return res.status(400).json({ error: "Only a quoted booking can be marked as deposit received." });
       r.status = "booked"; r.offline = null; r.depositMethod = METHODS.includes(b.method) ? b.method : "Other";
@@ -50,7 +50,7 @@ module.exports = async (req, res) => {
       r.balanceAmount = amount; r.balanceStatus = "requested"; r.offline = null;
       await redis.set("req:" + r.code, r);
       await mail(r.email, "Balance due for your cleaning (" + r.code + ")",
-        `Hi ${r.name},\n\nThank you for choosing KT Cleaning! The remaining balance is $${amount}.\nYou can pay it securely here:\n${siteUrl(req)}/?b=${r.code}.${r.token || ""}#mybookings\n\nQuestions? Call (571) 447-2915.\n\n— KT Cleaning`);
+        `Hi ${r.name},\n\nThank you for choosing KT Cleaning! The remaining balance is $${amount}.\nYou can pay it by Zelle, card or Apple Pay. Open this link for the options:\n${siteUrl(req)}/?b=${r.code}.${r.token || ""}#mybookings\n\nPrefer cash? Call (571) 447-2915.\n\n— KT Cleaning`);
     } else if (b.action === "balance_paid") {
       if (r.status !== "booked") return res.status(400).json({ error: "Only booked jobs can be marked paid." });
       r.balanceStatus = "paid"; r.offline = null; r.balanceMethod = METHODS.includes(b.method) ? b.method : "Other";
